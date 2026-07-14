@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MCM 2:40">
+<meta name="theme-color" content="#1C232E">
+<title>Road to Marine Corps — 2:40</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%231C232E'/%3E%3Ctext x='90' y='78' font-family='Arial Narrow, sans-serif' font-size='52' font-weight='700' fill='%23F7F6F3' text-anchor='middle'%3EMCM%3C/text%3E%3Ctext x='90' y='132' font-family='Arial Narrow, sans-serif' font-size='44' font-weight='700' fill='%23D9A62E' text-anchor='middle'%3E2:40%3C/text%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap');
+:root{
+  --ink:#1C232E; --paper:#F7F6F3; --card:#FFF; --line:#E2DFD8; --line2:#F0EEE8;
+  --mut:#6B7787; --gold:#D9A62E; --red:#B22226; --purple:#6C5FA7; --green:#5E7D63;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+body{margin:0; font-family:'Barlow','Helvetica Neue',Arial,sans-serif; background:var(--paper); color:var(--ink);
+  padding-bottom:env(safe-area-inset-bottom)}
+.bc{font-family:'Barlow Condensed','Arial Narrow',sans-serif}
+button{font-family:inherit}
+button:focus-visible{outline:2px solid var(--red); outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+header{background:var(--ink); color:var(--paper); padding:calc(14px + env(safe-area-inset-top)) 16px 16px}
+.eyebrow{font-size:12px; letter-spacing:3px; color:var(--gold); font-weight:600}
+h1{font-family:'Barlow Condensed',sans-serif; font-size:34px; font-weight:700; margin:4px 0 12px; letter-spacing:.5px; line-height:1.05}
+.bibs{display:flex; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:2px}
+.bib{background:var(--paper); color:var(--ink); border-radius:6px; padding:8px 12px; min-width:158px; flex-shrink:0}
+.bib .k{font-family:'Barlow Condensed'; font-size:11px; letter-spacing:1.5px; font-weight:600}
+.bib .v{font-family:'Barlow Condensed'; font-size:24px; font-weight:700}
+.bib .v small{font-size:13px; color:var(--mut); font-weight:600}
+.bib .s{font-size:11px; color:var(--mut)}
+.pbar{height:5px; background:#E2DFD8; border-radius:3px; margin-top:5px}
+.pbar>div{height:5px; background:var(--gold); border-radius:3px; transition:width .3s}
+
+nav{position:sticky; top:0; z-index:5; background:var(--paper); display:flex; gap:6px; padding:10px 16px; overflow-x:auto; border-bottom:1px solid var(--line)}
+nav button{font-family:'Barlow Condensed'; font-size:15px; font-weight:600; letter-spacing:1px; padding:7px 14px;
+  border:1.5px solid var(--ink); border-radius:4px; background:transparent; color:var(--ink); cursor:pointer; flex-shrink:0}
+nav button.on{background:var(--ink); color:var(--paper)}
+
+main{padding:14px 12px 60px; max-width:760px; margin:0 auto}
+.wk{background:var(--card); border:1px solid var(--line); border-radius:8px; margin-bottom:8px; overflow:hidden}
+.wk-head{width:100%; display:flex; align-items:center; gap:10px; padding:11px 12px; background:none; border:none; text-align:left; cursor:pointer}
+.wk-num{font-family:'Barlow Condensed'; font-size:23px; font-weight:700; width:40px; flex-shrink:0}
+.wk-mid{flex:1; min-width:0}
+.wk-dates{font-family:'Barlow Condensed'; font-size:13.5px; font-weight:600; letter-spacing:.8px}
+.wk-bar{height:6px; background:#EEF1F4; border-radius:3px; margin-top:4px; max-width:230px}
+.wk-bar>div{height:6px; border-radius:3px}
+.wk-tot{text-align:right; flex-shrink:0}
+.wk-tot .t{font-family:'Barlow Condensed'; font-size:19px; font-weight:700}
+.wk-tot .d{font-size:10.5px; color:var(--mut)}
+.chev{font-size:17px; color:var(--mut); transition:transform .15s}
+.wk.open .chev{transform:rotate(90deg)}
+.wk-body{display:none; border-top:1px solid var(--line)}
+.wk.open .wk-body{display:block}
+.focus{padding:9px 12px; font-size:13px; color:#3D4A5C; background:#FBFAF8; border-bottom:1px solid var(--line2); line-height:1.45}
+
+.day{display:flex; align-items:flex-start; gap:9px; padding:10px 12px; border-bottom:1px solid var(--line2)}
+.day:last-child{border-bottom:none}
+.day.today{background:#FFF9EC}
+.day.done{opacity:.55}
+.chk{width:24px; height:24px; border-radius:6px; flex-shrink:0; margin-top:1px; cursor:pointer;
+  border:2px solid #C9C4BA; background:transparent; color:#fff; font-size:14px; font-weight:700; line-height:20px; padding:0}
+.dcol{width:58px; flex-shrink:0}
+.dow{font-family:'Barlow Condensed'; font-size:14.5px; font-weight:700}
+.dt{font-size:11px; color:var(--mut)}
+.tcol{width:66px; flex-shrink:0}
+.tag{display:inline-block; font-family:'Barlow Condensed'; font-size:11px; font-weight:600; letter-spacing:.4px; padding:2px 6px; border-radius:3px}
+.mi{font-family:'Barlow Condensed'; font-size:15px; font-weight:700; margin-top:2px}
+.desc{font-size:13px; line-height:1.45; color:#2A3340; flex:1; min-width:0}
+
+.pace-row{display:flex; flex-wrap:wrap; gap:4px 12px; padding:12px 14px; border-bottom:1px solid var(--line2); align-items:baseline}
+.pace-row .n{font-family:'Barlow Condensed'; font-size:16px; font-weight:700; width:100%}
+.pace-row .p{font-family:'Barlow Condensed'; font-size:16px; font-weight:600; color:var(--red)}
+.pace-row .note{font-size:12.5px; color:#3D4A5C; flex:1; min-width:180px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:13px 14px; margin-bottom:10px}
+.card h3{font-family:'Barlow Condensed'; font-size:17px; font-weight:700; margin:0 0 4px}
+.card p{font-size:13px; line-height:1.55; color:#2A3340; margin:0}
+.card.chi{border-top:5px solid var(--purple)}
+.card.mcm{border-top:5px solid var(--red)}
+.tabpane{display:none}
+.tabpane.on{display:block}
+.footnote{padding:12px 14px; font-size:12px; color:var(--mut); background:#FBFAF8}
+footer{max-width:760px; margin:0 auto; padding:0 14px 40px; font-size:11.5px; color:var(--mut); display:flex; gap:14px; flex-wrap:wrap}
+footer button{background:none; border:none; color:var(--mut); text-decoration:underline; font-size:11.5px; cursor:pointer; padding:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow bc">15-WEEK BLOCK &middot; JUL 13 &ndash; OCT 25, 2026</div>
+  <h1>ROAD TO MARINE CORPS</h1>
+  <div class="bibs">
+    <div class="bib" style="border-top:4px solid var(--purple)">
+      <div class="k" style="color:var(--purple)">OCT 11 &middot; CHICAGO (PACER)</div>
+      <div class="v">3:20 <small>@ 7:38</small></div>
+      <div class="s" id="chi-days"></div>
+    </div>
+    <div class="bib" style="border-top:4px solid var(--red)">
+      <div class="k" style="color:var(--red)">OCT 25 &middot; MCM &mdash; GOAL</div>
+      <div class="v">2:40 <small>@ 6:06</small></div>
+      <div class="s" id="mcm-days"></div>
+    </div>
+    <div class="bib" style="border-top:4px solid var(--gold)">
+      <div class="k" style="color:#9A7412">BLOCK VOLUME</div>
+      <div class="v" id="vol"></div>
+      <div class="pbar"><div id="volbar" style="width:0%"></div></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button class="on" data-tab="plan">WEEKS</button>
+  <button data-tab="paces">PACES</button>
+  <button data-tab="rules">RULES</button>
+  <button data-tab="races">RACE PLANS</button>
+</nav>
+
+<main>
+  <div id="plan" class="tabpane on"></div>
+  <div id="paces" class="tabpane"></div>
+  <div id="rules" class="tabpane"></div>
+  <div id="races" class="tabpane"></div>
+</main>
+
+<footer>
+  <button onclick="exportProgress()">Copy progress backup</button>
+  <button onclick="importProgress()">Restore backup</button>
+  <button onclick="resetProgress()">Reset all checkmarks</button>
+</footer>
+
+<script>
+// ---------- DATA ----------
+const START = new Date(2026, 6, 13); // Mon Jul 13 2026
+const DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dateFor = (w,d)=>{const x=new Date(START); x.setDate(x.getDate()+(w-1)*7+d); return x;};
+const fmt = d=>`${MONTHS[d.getMonth()]} ${d.getDate()}`;
+
+const PLAN = [
+{w:1,phase:"Base",total:55,focus:"Re-establish rhythm. Nothing heroic — the block is won in weeks 6–11, not now.",days:[
+ {t:"E",mi:6,run:"6 easy (7:15–7:50). Done ✓ — this was day one."},
+ {t:"E",mi:8,run:"8 easy + 6×20s strides after. Strides are free speed — full recovery between, smooth not sprinting."},
+ {t:"W",mi:10,run:"2 up, 3×2mi @ 5:55–6:00 w/ 2:00 jog, 2 down. Cruise intervals — same stimulus as your 4mi tempo, more volume, less strain."},
+ {t:"E",mi:7,run:"7 easy."},
+ {t:"E",mi:6,run:"6 easy."},
+ {t:"L",mi:13,run:"Long run 13 easy (7:00–7:30). Practice fueling: take a gel at 45 and 75 min even though you don't need it."},
+ {t:"RC",mi:5,run:"5 recovery (7:45+). Slower than feels necessary."}]},
+{w:2,phase:"Base",total:59,focus:"First medium-long Monday returns — your old structure, slightly tamed.",days:[
+ {t:"ML",mi:10,run:"10 medium-long, last 3 steady @ 6:50–7:00."},
+ {t:"E",mi:7,run:"7 easy + 6 strides."},
+ {t:"W",mi:9,run:"2 up, 5mi tempo @ 5:55, 2 down. One notch up from your 4-miler."},
+ {t:"E",mi:8,run:"8 easy."},
+ {t:"E",mi:6,run:"6 easy."},
+ {t:"L",mi:14,run:"Long run 14 easy. Fuel every 30–35 min (~60g carbs/hr total)."},
+ {t:"RC",mi:5,run:"5 recovery."}]},
+{w:3,phase:"Base",total:63,focus:"Touch of VO2max to lift the ceiling before the marathon-specific work starts.",days:[
+ {t:"ML",mi:11,run:"11 medium-long, last 4 steady @ 6:50."},
+ {t:"E",mi:7,run:"7 easy + 6 strides."},
+ {t:"W",mi:10,run:"2 up, 6×1000m @ 3:25–3:30 (5:28–5:35 pace) w/ 2:30 jog, 2 down."},
+ {t:"E",mi:8,run:"8 easy."},
+ {t:"E",mi:6,run:"6 easy."},
+ {t:"L",mi:16,run:"Long run 16, last 2 @ 6:30. First taste of finishing fast on tired legs."},
+ {t:"RC",mi:5,run:"5 recovery."}]},
+{w:4,phase:"Base",total:67,focus:"First marathon-pace touch in a long run. MP starts at 6:10–6:15 and earns its way to 6:06.",days:[
+ {t:"ML",mi:12,run:"12 medium-long, last 5 steady @ 6:45–6:55."},
+ {t:"E",mi:7,run:"7 easy + 6 strides."},
+ {t:"W",mi:10,run:"2 up, 6mi tempo @ 5:52–5:55, 2 down."},
+ {t:"E",mi:9,run:"9 easy."},
+ {t:"E",mi:6,run:"6 easy."},
+ {t:"L",mi:17,run:"Long run 17 w/ last 6 @ MP effort (6:10–6:15). Full race-day fueling rehearsal."},
+ {t:"RC",mi:6,run:"6 recovery."}]},
+{w:5,phase:"Cutback",total:56,focus:"Planned down week — deliberately placed on your first week at Capital One + DC move. Life stress is training stress. Protect sleep above all else this week.",days:[
+ {t:"E",mi:7,run:"7 easy. First day of work — run in the morning before it."},
+ {t:"E",mi:8,run:"8 easy + 6 strides."},
+ {t:"W",mi:9,run:"2 up, 4×1mi @ 5:55 w/ 90s jog, 2 down. Maintenance only."},
+ {t:"E",mi:7,run:"7 easy."},
+ {t:"E",mi:6,run:"6 easy."},
+ {t:"L",mi:14,run:"Long run 14 easy. Use it to learn DC routes (Rock Creek, Mount Vernon Trail, C&O towpath)."},
+ {t:"RC",mi:5,run:"5 recovery."}]},
+{w:6,phase:"Build",total:69,focus:"The specific phase begins. From here through week 11 is where 2:40 gets built. Doubles unlock this week: one optional PM run of 3–4 very easy (7:30+), Tue or Thu, ≥6 hrs after the AM run.",days:[
+ {t:"ML",mi:12,run:"12 medium-long, last 5 steady @ 6:45."},
+ {t:"E",mi:8,run:"8 easy + 6 strides. [Optional double: +3 very easy PM]"},
+ {t:"W",mi:10,run:"2 up, 3×2mi @ 5:50–5:52 w/ 2:00 jog, 2 down."},
+ {t:"E",mi:9,run:"9 easy."},
+ {t:"E",mi:6,run:"6 easy."},
+ {t:"L",mi:18,run:"Long run 18 w/ 8 @ MP (6:08–6:10). Practice drinking at MP."},
+ {t:"RC",mi:6,run:"6 recovery."}]},
+{w:7,phase:"Build",total:72,focus:"Volume crests past your 2:51 block. Easy days must actually be easy for this to hold.",days:[
+ {t:"ML",mi:12,run:"12 medium-long, easy throughout (recovery from Saturday's MP work)."},
+ {t:"E",mi:8,run:"8 easy + 6 strides."},
+ {t:"W",mi:10,run:"2 up, 5×1mi @ 5:28–5:32 w/ 2:30 jog, 2 down. Last pure VO2 session of the block."},
+ {t:"E",mi:10,run:"10 easy. [Optional double: +3 very easy PM]"},
+ {t:"E",mi:6,run:"6 easy."},
+ {t:"L",mi:19,run:"Long run 19, progression: start 7:10, work to 6:45, last 4 @ 6:20."},
+ {t:"RC",mi:7,run:"7 recovery (7:30+)."}]},
+{w:8,phase:"Build",total:76,focus:"First peak week. The Saturday session — 20 w/ 10 @ MP — is checkpoint #1 for the 2:40 goal. If weeks 6–7 absorbed well, this is where a second weekly double can appear (76 + 4 ≈ 80).",days:[
+ {t:"ML",mi:13,run:"13 medium-long, last 6 steady @ 6:45."},
+ {t:"E",mi:8,run:"8 easy + 6 strides. [Optional double: +3 very easy PM]"},
+ {t:"W",mi:11,run:"2 up, 7mi tempo @ 5:50, 2 down. Biggest tempo of the block."},
+ {t:"E",mi:10,run:"10 easy."},
+ {t:"E",mi:6,run:"6 easy."},
+ {t:"L",mi:20,run:"Long run 20 w/ 10 @ MP 6:06. ✦ CHECKPOINT: if this feels controlled, 2:40 is live."},
+ {t:"RC",mi:8,run:"8 recovery."}]},
+{w:9,phase:"Cutback + Test",total:58,focus:"Down week ending in a half-marathon time trial — checkpoint #2, the goal-setter.",days:[
+ {t:"E",mi:8,run:"8 easy."},
+ {t:"E",mi:8,run:"8 easy + 6 strides."},
+ {t:"W",mi:8,run:"2 up, 3×1mi @ 5:50–6:00 w/ 2:00 jog, 2 down. Just staying sharp."},
+ {t:"E",mi:7,run:"7 easy."},
+ {t:"E",mi:5,run:"5 easy + 4 strides."},
+ {t:"R",mi:16,run:"SOLO HALF TT (2 up, 13.1, 1 down). Flat measured route, bottles staged, cool morning start. Solo TTs run ~60–90s slower than races. ✦ ≤1:18:00 → 2:40 confirmed. 1:18–1:19:30 → 2:42–2:43. Slower → 2:45 and that's fine. (If a real race materializes, subtract ~1 min from these bars.)"},
+ {t:"RC",mi:6,run:"6 recovery."}]},
+{w:10,phase:"Peak",total:77,focus:"Highest week of the block. Wednesday is deliberately mild — a max half needs 5–7 days before the next true hard session. Saturday's 22 is the point of this week. Optional PM double: +3 easy Thu.",days:[
+ {t:"E",mi:10,run:"10 easy (7:20+) — absorbing the half."},
+ {t:"E",mi:9,run:"9 easy + 6 strides."},
+ {t:"W",mi:11,run:"2 up, 3×2mi @ 5:52–5:55 w/ 2:00 jog, 2 down. Softened on purpose — only 4 days after an all-out half."},
+ {t:"E",mi:10,run:"10 easy. [Optional double: +3 very easy PM]"},
+ {t:"E",mi:6,run:"6 easy."},
+ {t:"L",mi:22,run:"Long run 22 steady (6:50–7:15), last 3 @ MP. Longest run of the block — HARD CAP at 2:45 on feet; if heat slows you, stop on time, not distance."},
+ {t:"RC",mi:9,run:"9 recovery (7:30+)."}]},
+{w:11,phase:"Peak",total:73,focus:"The queen session: 20 w/ 12–14 @ MP. This replaces your old 22 w/ 18 @ MP — nearly the same stimulus, far less injury risk. Checkpoint #3. Optional double Tue keeps volume near 77.",days:[
+ {t:"ML",mi:12,run:"12 medium-long, fully easy (7:15+ — this is the slow one after Saturday's MP work)."},
+ {t:"E",mi:8,run:"8 easy + 6 strides. [Optional double: +3–4 very easy PM]"},
+ {t:"W",mi:12,run:"8mi of alternations: 1mi @ 5:50 / 1mi @ 6:30, continuous, w/ 2 up 2 down. Teaches surging + settling."},
+ {t:"E",mi:9,run:"9 easy."},
+ {t:"E",mi:6,run:"6 easy."},
+ {t:"L",mi:20,run:"Long run 20 w/ 12–14 @ MP 6:06. ✦ Nail 12 and 2:40 is real. Full race fueling + race shoes."},
+ {t:"RC",mi:6,run:"6 recovery."}]},
+{w:12,phase:"Pre-Chicago",total:64,focus:"Volume eases down. Hard training is essentially done — everything from here is maintenance and freshness.",days:[
+ {t:"E",mi:10,run:"10 easy."},
+ {t:"E",mi:8,run:"8 easy + 6 strides."},
+ {t:"W",mi:9,run:"2 up, 5mi tempo @ 5:50, 2 down."},
+ {t:"E",mi:8,run:"8 easy."},
+ {t:"E",mi:6,run:"6 easy."},
+ {t:"L",mi:16,run:"Long run 16 w/ 3×2mi @ MP scattered through. Last true long run before the two marathons."},
+ {t:"RC",mi:7,run:"7 recovery."}]},
+{w:13,phase:"Chicago Week",total:53,focus:"Mini-taper into pacing duty. 26.2 @ 7:38 is aerobically easy for you but it is still 26 miles of pounding — respect it.",days:[
+ {t:"E",mi:7,run:"7 easy."},
+ {t:"E",mi:6,run:"6 easy + 4 strides."},
+ {t:"W",mi:6,run:"6 w/ 3×1mi @ MP 6:06, full recovery. Feel-good sharpener."},
+ {t:"E",mi:5,run:"5 easy."},
+ {t:"X",mi:0,run:"Rest / travel to Chicago. Yes, an actual day off — the next 16 days contain two marathons."},
+ {t:"E",mi:3,run:"3 shakeout + 4 strides."},
+ {t:"R",mi:26.2,run:"CHICAGO MARATHON — pace 3:20 group @ 7:38/mi. Even splits, fuel like it's a long run (60g/hr), carry the group, enjoy it. Do NOT race the last miles."}]},
+{w:14,phase:"Recover + Sharpen",total:42,focus:"The whole week is about absorbing Chicago. Legs decide the schedule, not the plan.",days:[
+ {t:"X",mi:0,run:"Rest. Walk, eat, sleep. Quads will bark even at 7:38 pace."},
+ {t:"RC",mi:5,run:"5 very easy (8:00+). If legs feel wrecked, make this a rest day too."},
+ {t:"E",mi:6,run:"6 easy."},
+ {t:"E",mi:7,run:"7 easy + 6 strides."},
+ {t:"E",mi:6,run:"6 easy."},
+ {t:"W",mi:12,run:"12 w/ 5 @ MP 6:06. Legs check — this should feel smooth. If it doesn't, we adjust the race plan."},
+ {t:"E",mi:6,run:"6 easy."}]},
+{w:15,phase:"Race Week",total:55,focus:"MCM week. Carb-load Thu–Sat (8–10 g/kg/day). Trust the block.",days:[
+ {t:"E",mi:6,run:"6 easy + 4 strides."},
+ {t:"W",mi:7,run:"7 w/ 3×1mi @ MP w/ 2:00 jog. Last quality."},
+ {t:"E",mi:5,run:"5 easy."},
+ {t:"E",mi:5,run:"5 easy + 4 strides. Carb-load begins."},
+ {t:"X",mi:0,run:"Rest. Expo, lay out kit, hydrate, off your feet."},
+ {t:"E",mi:3,run:"3 shakeout + 4 strides. Early dinner, ~3g/kg carbs."},
+ {t:"R",mi:26.2,run:"MARINE CORPS MARATHON — 6:06/mi → 2:39:5X. Patient through the mile 2–8 hills (Rosslyn/Spout Run), settle at Hains Pt, be awake at the mile-20 bridge, save the last gear for Crystal City. Uphill sprint to Iwo Jima."}]}
+];
+
+const TYPE_META = {
+ E:{label:"Easy",bg:"#EEF1F4",fg:"#3D4A5C",bar:"#8B9AAD"},
+ ML:{label:"Med-Long",bg:"#E4EBE4",fg:"#2F4A33",bar:"#5E7D63"},
+ W:{label:"Workout",bg:"#FBF0D9",fg:"#7A5A10",bar:"#D9A62E"},
+ L:{label:"Long Run",bg:"#E7E4F0",fg:"#3F3766",bar:"#6C5FA7"},
+ RC:{label:"Recovery",bg:"#EEF1F4",fg:"#6B7787",bar:"#B4BFCB"},
+ X:{label:"Rest",bg:"#F5F4F1",fg:"#8A857C",bar:"#C9C4BA"},
+ R:{label:"RACE",bg:"#F6DEDE",fg:"#8F1D22",bar:"#B22226"}
+};
+const PHASE_COLORS = {"Base":"#5E7D63","Cutback":"#B4885A","Build":"#D9A62E","Cutback + Test":"#B4885A",
+ "Peak":"#B22226","Pre-Chicago":"#6C5FA7","Chicago Week":"#6C5FA7","Recover + Sharpen":"#8B9AAD","Race Week":"#B22226"};
+
+const PACES = [
+ ["Recovery","7:30+ /mi","Day AFTER workouts, long runs, races. The one place your 7:00 habit actually costs you — force it. ~2 days/wk of discipline."],
+ ["Easy","7:00–7:40 /mi","Your 7:00 is the fast edge of legitimate easy for 2:40 fitness — fine on fresh legs, conversational test governs. In DC humidity, effort over pace."],
+ ["Long run (steady weeks)","6:50–7:15 /mi","Pfitzinger-style: 10–20% slower than MP, drifting to 6:40s late if feeling good. Not a jog — but never faster than written."],
+ ["Steady / Med-long finish","6:45–7:00 /mi","Aerobic strength. Comfortably brisk."],
+ ["Marathon pace (MP)","6:06 /mi","Starts at 6:10–6:15 in Aug, converges to 6:06 by Sep."],
+ ["Threshold / Tempo","5:48–5:55 /mi","'Comfortably hard' — one hour race effort. Never a time trial."],
+ ["Interval / VO2","5:25–5:35 /mi","~5K effort. Used sparingly early in the block."],
+ ["Strides","~Mile effort, 20s","6–8 reps, 2×/wk. Relaxed speed, full recovery."],
+ ["Chicago pacer duty","7:38 /mi","3:20 even splits. Treat as a supported long run."]
+];
+
+const RULES = [
+ ["Why 77 and not 80","You broke down at 70 mpw last cycle while under-eating and under-sleeping. The plan peaks at 76–77 with two full cutback weeks and every easy day genuinely easy. The marginal fitness between 77 and 80 mpw is ~nothing; the marginal injury risk is real. If weeks 6–8 feel absorbable, we can nudge week 10 to 80."],
+ ["Fuel the work — this is the non-negotiable","Your injury history (stress fracture, breakdown at 70 mpw with poor eating/sleeping) is the classic under-fueling pattern. At 75 mpw you're burning roughly 1,100–1,300 kcal/day from running alone. Targets: carbs 6–8 g/kg/day (rising to 8–10 in race week), protein 1.6–2.2 g/kg/day, eat within 45 min of every run, never run long fasted. Calcium (1,000–1,300 mg/day) and vitamin D for bone health — worth getting D checked given the stress fracture."],
+ ["Sleep is the training","7.5–9 hours, non-negotiable during weeks 6–11. Adaptation happens in recovery, not in the workout. New job + new city is exactly when this slips — it's why week 5 is a cutback."],
+ ["Your 7:00 easy pace — the honest verdict","For 2:40 fitness, 7:00 is within the legitimate easy range (Daniels: ~6:55–7:40) and below your first lactate threshold, so metabolically you're fine. The risk is mechanical and cumulative at 75+ mpw. The fix isn't slowing every run — it's differentiating: 7:00–7:20 on fresh-leg days, a genuine 7:30+ the day after quality. That's 2 days a week of discipline, not 7. Summer humidity will enforce it for you through August."],
+ ["Long runs come in two flavors — alternated","Quality long runs have MP segments or progression finishes written in. Steady long runs are 6:50–7:15 (Pfitzinger: 10–20% slower than MP), allowed to drift faster late. Rules: the long run after a race or queen session is always the slow one, and never hammer beyond what's written — one spontaneous August time trial can decide a 105-day block."],
+ ["Doubles — your path from 76 to 80","New tool, introduced gently: starting week 6, one optional PM run of 3–4 mi at 7:30+, on Tue or Thu, ≥6 hours after the AM run. If weeks 6–8 absorb cleanly, add a second in weeks 8/10/11. Splitting volume adds aerobic stimulus at lower per-session mechanical cost — and 30 easy minutes after work beats stretching your morning singles before a 9-to-5. Skip the double any day sleep was short; it's the first thing cut, always."],
+ ["Fueling practice in long runs","Every long run from week 1 takes gels: build to 60–90 g carbs/hr. Race day GI tolerance is trained, not hoped for. Use the exact gel brand MCM stocks (check their site in Sept) or carry your own."],
+ ["Strides twice a week","6–8 × 20s relaxed fast running. Cheap neuromuscular maintenance that replaces most of the track work a marathon block doesn't need."],
+ ["Red flags — stop and reassess","Any focal bone pain (especially pain that warms up then returns after), resting HR elevated 5+ bpm for 3 days, two consecutive terrible workouts, or dread of easy runs. Skipping one workout costs nothing; running through a stress reaction costs the race. You've lived this once."],
+ ["Adjusting on the fly","Miss a day: skip it, don't cram. Miss a workout: the long run wins the priority battle every time. Feeling flat in a workout: cut it 30% and jog home — the block is 105 days, no single day matters."]
+];
+
+// ---------- STORAGE ----------
+const KEY = "mcm26-done";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { done = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e) { console.error(e); } }
+
+function exportProgress(){
+  const s = JSON.stringify(done);
+  navigator.clipboard.writeText(s).then(()=>alert("Progress copied to clipboard. Paste it somewhere safe (Notes) or into this app on another device via Restore."),
+    ()=>prompt("Copy this backup string:", s));
+}
+function importProgress(){
+  const s = prompt("Paste your progress backup string:");
+  if(!s) return;
+  try { done = JSON.parse(s); save(); render(); alert("Progress restored."); }
+  catch(e){ alert("That didn't parse — check the string and try again."); }
+}
+function resetProgress(){
+  if(confirm("Clear ALL checkmarks? This can't be undone.")){ done = {}; save(); render(); }
+}
+
+// ---------- RENDER ----------
+const openWeeks = new Set();
+function todayKey(){ return new Date().toDateString(); }
+
+function render(){
+  const today = new Date();
+  // header stats
+  const days = d => Math.max(0, Math.ceil((d - today)/86400000));
+  document.getElementById("chi-days").textContent = days(new Date(2026,9,11)) + " days out";
+  document.getElementById("mcm-days").textContent = days(new Date(2026,9,25)) + " days out";
+  const totalMi = PLAN.reduce((s,w)=>s+w.days.reduce((a,d)=>a+d.mi,0),0);
+  const doneMi = PLAN.reduce((s,w)=>s+w.days.reduce((a,d,i)=>a+(done[`w${w.w}d${i}`]?d.mi:0),0),0);
+  document.getElementById("vol").innerHTML = `${Math.round(doneMi)} <small>/ ${Math.round(totalMi)} mi</small>`;
+  document.getElementById("volbar").style.width = Math.min(100, doneMi/totalMi*100) + "%";
+
+  const maxWeek = Math.max(...PLAN.map(w=>w.total));
+  // auto-open current week on first render
+  if(openWeeks.size === 0){
+    let found = false;
+    PLAN.forEach(w=>{
+      const s = dateFor(w.w,0), e = dateFor(w.w,6);
+      if(today >= s && today <= new Date(e.getTime()+86399000)){ openWeeks.add(w.w); found = true; }
+    });
+    if(!found) openWeeks.add(1);
+  }
+
+  const el = document.getElementById("plan");
+  el.innerHTML = PLAN.map(wk=>{
+    const s = dateFor(wk.w,0), e = dateFor(wk.w,6);
+    const pc = PHASE_COLORS[wk.phase];
+    const wkDone = wk.days.filter((_,i)=>done[`w${wk.w}d${i}`]).length;
+    const isOpen = openWeeks.has(wk.w);
+    const daysHtml = wk.days.map((d,i)=>{
+      const m = TYPE_META[d.t], key = `w${wk.w}d${i}`, dt = dateFor(wk.w,i);
+      const isToday = dt.toDateString() === todayKey();
+      return `<div class="day${isToday?' today':''}${done[key]?' done':''}">
+        <button class="chk" aria-label="Mark ${DOW[i]} done" onclick="toggle('${key}')"
+          style="${done[key]?`background:${m.bar};border-color:${m.bar}`:''}">${done[key]?'✓':''}</button>
+        <div class="dcol"><div class="dow bc">${DOW[i]}${isToday?' ●':''}</div><div class="dt">${fmt(dt)}</div></div>
+        <div class="tcol"><span class="tag" style="background:${m.bg};color:${m.fg}">${m.label}</span>
+          <div class="mi bc">${d.mi>0?d.mi+' mi':'—'}</div></div>
+        <div class="desc">${d.run}</div></div>`;
+    }).join("");
+    return `<div class="wk${isOpen?' open':''}" id="wk${wk.w}">
+      <button class="wk-head" onclick="toggleWeek(${wk.w})">
+        <div class="wk-num bc" style="color:${pc}">W${wk.w}</div>
+        <div class="wk-mid">
+          <div class="wk-dates">${fmt(s).toUpperCase()} – ${fmt(e).toUpperCase()} · <span style="color:${pc}">${wk.phase.toUpperCase()}</span></div>
+          <div class="wk-bar"><div style="width:${wk.total/maxWeek*100}%;background:${pc}"></div></div>
+        </div>
+        <div class="wk-tot"><div class="t bc">${wk.total} mi</div><div class="d">${wkDone}/7 done</div></div>
+        <div class="chev">›</div>
+      </button>
+      <div class="wk-body">
+        <div class="focus">${wk.focus}</div>
+        ${daysHtml}
+      </div></div>`;
+  }).join("");
+
+  document.getElementById("paces").innerHTML =
+    `<div style="background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden">` +
+    PACES.map(p=>`<div class="pace-row"><div class="n bc">${p[0]}</div><div class="p bc">${p[1]}</div><div class="note">${p[2]}</div></div>`).join("") +
+    `<div class="footnote">Paces assume ~2:40 fitness. They tighten as the block proves it — the week 9 half TT is the official calibration point. In DC summer humidity, add 10–20s/mi to easy and threshold paces and run by effort; the fitness is identical.</div></div>`;
+
+  document.getElementById("rules").innerHTML =
+    RULES.map(r=>`<div class="card"><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join("");
+
+  document.getElementById("races").innerHTML = `
+    <div class="card chi"><h3>CHICAGO — OCT 11 — PACER DUTY, 3:20</h3>
+    <p>7:38/mi is ~90s/mi slower than your easy-run floor, so aerobically this is a supported long run. The risk is purely mechanical: 26 miles of pavement is 26 miles of pavement. Rules: dead-even splits (your group is trusting you — bank nothing), fuel 60 g/hr as rehearsal, wear trainers or a mild plate shoe (save the race shoes for MCM), and absolutely no hero surge in the last 5K no matter how good you feel. The two weeks after are a recovery protocol, not a taper — the fitness for MCM is already banked by Oct 11.</p></div>
+    <div class="card mcm"><h3>MARINE CORPS — OCT 25 — 2:40 (6:06/mi)</h3>
+    <p><b>Course:</b> the real climbing is miles 2–8 (Rosslyn, Spout Run, Georgetown) — expect 6:12–6:15 splits there and don't fight it; the course gives it back on the descent around mile 8–9. Hains Point (miles ~12–15) is flat, exposed and mentally dead — lock onto a pack. "Beat the Bridge" at mile 20 (14th St Bridge) is a long false-flat grind exactly where the race bites; this is what the 20-milers with MP were for. Crystal City (22–24) has crowds — use them. The finish climbs to the Iwo Jima Memorial: an uphill final 200m, so the last gear needs to exist.</p>
+    <p style="margin-top:8px"><b>Execution:</b> first 8 miles by effort (~6:10 avg is fine), miles 9–19 metronome at 6:04–6:06, decide at the bridge. Fuel: 60–90 g carbs/hr from mile 3, taken every ~25–30 min. Late-Oct DC is usually 45–55°F at the start — near-perfect; adjust nothing unless it's freakishly warm.</p>
+    <p style="margin-top:8px"><b>Goal ladder:</b> A goal 2:39:5X, B goal 2:42, C goal PR (sub-2:51). The week 9 half TT decides which is Plan A.</p></div>`;
+}
+
+function toggle(key){ done[key] = !done[key]; if(!done[key]) delete done[key]; save(); render(); }
+function toggleWeek(w){ openWeeks.has(w) ? openWeeks.delete(w) : openWeeks.add(w); render(); }
+
+// tabs
+document.querySelectorAll("nav button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));
+    document.querySelectorAll(".tabpane").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    document.getElementById(b.dataset.tab).classList.add("on");
+  });
+});
+
+render();
+// scroll current week into view on load
+setTimeout(()=>{
+  const cur = [...openWeeks][0];
+  const node = document.getElementById("wk"+cur);
+  if(node && cur > 2) node.scrollIntoView({block:"start"});
+}, 100);
+</script>
+</body>
+</html>
